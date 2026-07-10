@@ -11,9 +11,16 @@ export const Route = createFileRoute("/menu")({
   head: () => ({
     meta: [
       { title: "Full Menu — QuickBite" },
-      { name: "description", content: "Full QuickBite menu: Nigerian classics, Continental favourites, fast food and drinks. Order via WhatsApp." },
+      {
+        name: "description",
+        content:
+          "Full QuickBite menu: Nigerian classics, Continental favourites, fast food and drinks. Order via WhatsApp.",
+      },
       { property: "og:title", content: "Full Menu — QuickBite" },
-      { property: "og:description", content: "Nigerian, Continental, fast food and drinks. Order via WhatsApp — no signup." },
+      {
+        property: "og:description",
+        content: "Nigerian, Continental, fast food and drinks. Order via WhatsApp — no signup.",
+      },
     ],
   }),
   component: MenuPage,
@@ -29,7 +36,12 @@ function MenuPage() {
   const items = useMemo(() => {
     let out = menu.slice();
     if (cat !== "all") out = out.filter((m) => m.category === cat);
-    if (query) out = out.filter((m) => m.name.toLowerCase().includes(query.toLowerCase()) || m.description.toLowerCase().includes(query.toLowerCase()));
+    if (query)
+      out = out.filter(
+        (m) =>
+          m.name.toLowerCase().includes(query.toLowerCase()) ||
+          m.description.toLowerCase().includes(query.toLowerCase()),
+      );
     if (dietary !== "all") out = out.filter((m) => m.dietary.includes(dietary as any));
     if (sort === "price-asc") out.sort((a, b) => a.price - b.price);
     if (sort === "price-desc") out.sort((a, b) => b.price - a.price);
@@ -42,7 +54,9 @@ function MenuPage() {
       <section className="bg-dark text-white py-14">
         <div className="max-w-7xl mx-auto px-4">
           <h1 className="font-display font-bold text-5xl">Our Full Menu</h1>
-          <p className="mt-2 text-white/70">Every dish, drink and side we make. Filter, tap, order.</p>
+          <p className="mt-2 text-white/70">
+            Every dish, drink and side we make. Filter, tap, order.
+          </p>
         </div>
       </section>
 
@@ -57,14 +71,22 @@ function MenuPage() {
               className="w-full h-11 pl-10 pr-4 rounded-full border border-border bg-white focus:outline-none focus:border-primary text-sm"
             />
           </div>
-          <select value={dietary} onChange={(e) => setDietary(e.target.value)} className="h-11 rounded-full border border-border px-4 text-sm bg-white">
+          <select
+            value={dietary}
+            onChange={(e) => setDietary(e.target.value)}
+            className="h-11 rounded-full border border-border px-4 text-sm bg-white"
+          >
             <option value="all">All diets</option>
             <option value="vegetarian">Vegetarian</option>
             <option value="halal">Halal</option>
             <option value="gluten-free">Gluten-free</option>
             <option value="dairy-free">Dairy-free</option>
           </select>
-          <select value={sort} onChange={(e) => setSort(e.target.value as any)} className="h-11 rounded-full border border-border px-4 text-sm bg-white">
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value as any)}
+            className="h-11 rounded-full border border-border px-4 text-sm bg-white"
+          >
             <option value="popular">Most popular</option>
             <option value="price-asc">Price: low to high</option>
             <option value="price-desc">Price: high to low</option>
